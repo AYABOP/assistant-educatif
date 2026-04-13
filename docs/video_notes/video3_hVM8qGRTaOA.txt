@@ -1,0 +1,516 @@
+[1.60] you might have seen machine learning
+[2.96] models that take some text and predict
+[5.08] whether it is Spam or not similarly a
+[8.04] model can analyze a movie review and
+[10.00] determine its sentiment whether it's
+[12.04] positive or negative let's consider that
+[14.88] we are using a neural network to train
+[16.88] such models the first rule of training
+[19.60] any machine learning model is converting
+[21.80] the input into numbers let's take an
+[24.52] example of an image in a grayscale image
+[27.04] like the one shown on the screen the
+[28.52] brightest pixel has a value of one the
+[30.88] darkest pixel has a value of zero and
+[32.88] Shades of Gray have values between 0 and
+[35.32] one this numerical representation makes
+[38.32] it simple to process images by
+[40.96] converting an image into numerical form
+[43.16] based on its pixel values we can use it
+[45.56] as input to train our model here a
+[47.80] neural network can learn from the pixel
+[50.12] value however in this video we are
+[52.36] dealing with text so let's see how text
+[54.84] data is prepared for machine learning
+[56.76] models so we have text and one simple
+[59.68] way to convert it into numbers is by
+[61.52] assigning each unique word a unique
+[63.24] number if you've watched my previous
+[65.28] video on tokenization you know that each
+[67.56] token is assigned a unique number now
+[70.24] that we have numerical values and our
+[72.04] machine learning model expects numbers
+[74.40] let's try using this approach we can
+[76.92] train our model using token numbers as
+[78.92] input however this method is only
+[81.16] suitable for ordinal features cases
+[83.40] where the numbers imply a ranking like
+[85.08] low medium and High where the order
+[87.32] carries meaning for example let's look
+[89.92] look at these sentences this first
+[92.36] sentence is a positive sentiment the
+[94.68] second sentence is a negative sentiment
+[96.80] and the third one is a positive
+[98.68] sentiment the key difference between
+[100.72] these sentences lies in the words good
+[102.96] bad and great if we assign unique token
+[106.16] numbers to each word let's say good is a
+[108.88] sign six bad is aign 22 and great is
+[111.40] aign 21 here the numbers 21 and 22 are
+[115.16] close which might lead the model to
+[117.04] assume that words bad and great are
+[118.96] similar while words good seems entirely
+[121.56] different in reality good and great have
+[124.08] similar meanings but due to how numbers
+[126.20] are assigned the model May misinterpret
+[128.32] their
+[129.08] relationships this misrepresentation can
+[131.36] lead to incorrect predictions making
+[133.64] simple token numbers unsuitable as input
+[136.00] features for a machine learning model to
+[138.80] address this issue we can use a popular
+[140.92] technique called one hot encoding in one
+[143.76] hot encoding each word is represented by
+[146.12] a unique Vector where the vector size
+[148.40] equals the total vocabulary size this
+[151.32] method eliminates the ranking issue that
+[153.12] token numbers have and ensures that all
+[155.40] words are treated equally without any
+[157.56] implicit numerical
+[159.20] relationships each word is assigned a
+[161.44] unique Vector where only one position
+[163.76] contains one indicating the word's
+[165.56] presence and all other positions are
+[168.04] zero Now using the one hot encoded
+[170.68] vectors we can convert our training data
+[172.88] into a numerical format suitable for the
+[175.00] model with this as the input feature we
+[177.68] can train our model one hot encoding
+[180.40] helps eliminate unintended numeric
+[182.44] relationships and is simple to implement
+[185.24] however it has major drawbacks it is
+[187.92] sparse meaning if we have a vocabulary
+[189.92] of 50,000 words each word will be
+[192.40] represented by a 50,000 dimensional
+[194.52] sparse Vector which is memory intensive
+[197.00] and computationally expensive it lacks
+[199.92] semantic and contextual meaning as one
+[202.00] hot encoding treats words as completely
+[204.20] independent entities it does not capture
+[206.68] relationships between words such as how
+[209.04] good and great are similar in meaning
+[211.64] these limitations make one hot encoding
+[213.76] inefficient for large-scale natural
+[215.64] language processing tasks another
+[218.32] approach is using bag of words in this
+[221.24] method we simply count the number of
+[222.92] times a word appears in a sentence and
+[225.20] place that count in its respective word
+[227.32] position since we are considering only
+[229.68] single word counts this technique is
+[231.96] also called unigram as each word is
+[234.32] treated independently when creating the
+[236.08] feature Vector instead of using just
+[238.60] unigram we can consider two-word
+[240.68] contexts or byrams and count the
+[242.76] occurrences of all possible two-word
+[244.76] combinations to create a feature Vector
+[247.40] this adds more context compared to one
+[249.40] hot encoding or the simple unigram bag
+[251.72] of words approach similarly we can
+[254.32] extend this to an n-word context called
+[256.76] engram features where the model captures
+[259.28] context information from up to
+[261.40] nword however there are some challenges
+[263.60] when using engrams as features if the
+[266.52] data set is large there will be many
+[268.44] possible engram combinations
+[270.40] leading to a very large and sparse
+[272.24] feature Vector the model can only
+[274.76] consider a limited number of words at a
+[276.68] time for example with a trigram the
+[279.12] model captures context only from three
+[281.24] words around it engrams do not capture
+[284.12] deeper meanings or relationships between
+[286.28] words this makes them less effective for
+[288.60] advanced NLP tasks like language
+[290.68] translation and text generation which
+[292.96] heavily rely on understanding word
+[294.76] meaning and context now let's take a
+[297.64] simple example text Sarah entered the
+[300.48] old library her heart was racing she
+[302.76] knew something was hidden behind the
+[304.32] dusty let's say we want our model to
+[306.76] predict the next token based on this
+[308.52] given text to generate the next token
+[311.68] the model must understand the meaning of
+[313.56] each word or semantic understanding and
+[315.96] also the context of the sentence for
+[318.60] example as humans we can ask ourselves
+[320.96] where was Sarah going and we can easily
+[323.20] relate the answer to the word Library
+[325.84] similarly consider the word old in the
+[327.76] sentence is it referring to Sarah or the
+[330.16] library we understand from the sentence
+[332.28] that old is describing the library not
+[334.56] Sarah also the sentence mentions
+[337.08] something was hidden behind the dusty
+[338.80] thing we can infer that the hidden
+[341.12] object is behind something Dusty which
+[343.52] helps us predict what the next word
+[345.20] could be when I say the model should
+[347.92] understand semantic meaning I mean that
+[349.92] if we replace some words with similar
+[351.80] words the meaning of the sentence should
+[353.88] remain the same and should not change
+[355.52] the overall meaning we can see that
+[357.96] words are connected to their context in
+[359.96] the sentence based on this we can guess
+[362.60] that the most likely next word could be
+[364.20] table wall or bookshelf as these objects
+[367.08] are commonly found in an old library and
+[369.12] could be Dusty so to train a model that
+[371.88] can understand semantic and contextual
+[373.88] meaning we need a way to encode our
+[375.88] training data into feature vectors that
+[377.92] capture both aspects this is where word
+[380.64] embeddings and the attention mechanism
+[382.64] play a crucial role in this video we
+[385.40] will explore word embeddings in detail
+[390.96] word embedding is a technique in natural
+[393.12] language processing where words are
+[395.12] represented as dense numerical vectors
+[397.36] in a continuous Vector space as shown in
+[400.56] the example these three words are
+[402.16] represented in a 10-dimensional feature
+[404.12] Vector which is dense and not like one
+[406.44] hot encoding where most values are zero
+[409.12] except for a single one indicating the
+[410.84] word's position the notion of embedding
+[413.44] is that two similar vectors correspond
+[415.36] to two similar words and the direction
+[417.40] in the vector space carries some meaning
+[419.68] for example in this two-dimensional
+[421.44] representation of words similar words
+[423.56] like king and queen have vectors that
+[425.64] are closer to each other than to an
+[427.08] unrelated word like cat let's understand
+[430.36] this with a simple example starting from
+[432.48] one dimension imagine a number line
+[435.28] representing the age of a person and we
+[437.44] encode 10 people using a feature Vector
+[439.60] where their age is the only feature from
+[442.12] this we can see that people with similar
+[444.24] ages are closer to each other this is
+[446.60] just a basic example and features can be
+[448.88] anything that best encode the
+[450.60] information similarly if we extend this
+[452.92] to two Dimensions let's say the x-axis
+[455.24] represents age and the y- AIS represents
+[457.48] royalty in this case The Words king and
+[460.12] queen are similar and positioned closer
+[462.08] to each other while they are farther
+[463.84] from words like man and woman now that
+[466.60] feature vectors are encoded semantically
+[468.72] we can perform mathematical Vector
+[470.60] operations on them for example
+[472.52] subtracting the vector for man from King
+[474.88] and then adding the vector for woman
+[476.40] results in a vector close to Queen this
+[478.88] shows that the difference between king
+[480.52] and queen is similar to the difference
+[482.36] between man and woman to demonstrate
+[485.28] this let's assume we have a
+[486.52] five-dimensional embeding where each
+[488.16] Dimension represents attributes such as
+[490.08] gender wealth power weight and speech we
+[493.36] encode the word King with its feature
+[495.44] Vector similarly we encode Queens man
+[498.36] woman and Cat now when we perform the
+[501.08] vector addition and subtraction the
+[503.12] resulting Vector is closer to Queen
+[505.20] rather than cat let's take another
+[507.68] example if we take the word Beijing add
+[510.00] Japan and subtract China the closest
+[512.52] resulting word we get is Tokyo this
+[515.32] works because Beijing is the capital of
+[517.20] China when we add Japan we introduce
+[519.80] attributes related to Japan and when we
+[521.64] subtract China we remove attributes
+[523.60] related to China the remaining features
+[525.84] still represent a capital city and since
+[527.72] China is removed and Japan is added the
+[529.92] resulting Vector aligns closely with
+[531.84] Tokyo the capital of Japan we cannot
+[534.96] explicitly Define what features are
+[536.72] contained in the embedding space as it
+[538.92] entirely depends on the training data
+[541.64] however from these intuitive examples we
+[543.84] can see that the model captures some
+[545.52] semantic understanding of text and
+[547.56] represents it in a lower dimensional
+[549.36] Vector space here lower dimensional
+[552.20] means a few hundred or thousand
+[553.76] Dimensions unlike one hot encoding which
+[556.44] would require hundreds of thousands of
+[558.72] Dimensions the goal of embedding is to
+[560.96] use a dense Vector that can store the
+[562.84] meaning of words in an n-dimensional
+[564.60] space which we call the embedding space
+[567.76] since embeddings cannot be used directly
+[569.80] like one hot encoding at the start the
+[572.12] embeddings represent words randomly
+[574.88] however through training the model
+[576.36] learns to capture semantic meanings as
+[578.76] demonstrated in the previous
+[583.00] examples we cannot visualize embeddings
+[585.68] with hundreds of Dimensions directly but
+[588.04] with mathematical tools like principal
+[590.16] component analysis we can project them
+[592.56] into lower
+[593.60] Dimensions what you're seeing now is a
+[595.68] trained embedding model showing an
+[597.60] example with the word King and its
+[599.40] closest related
+[602.88] words similarly here all words related
+[605.60] to tennis are close to each
+[610.36] other here all words related to cat are
+[613.40] clustered together and here for the word
+[616.08] one which represents a digit all words
+[618.36] related to the digit one are close to
+[620.28] each
+[621.08] other so now we understand the
+[623.48] importance of embeddings and how they
+[625.36] represent words along with their
+[626.88] semantic meaning now let's understand
+[629.48] how such models are trained one
+[631.96] technique to train word embeddings is
+[633.84] word Tove this method was introduced by
+[636.56] Google to generate efficient estimations
+[638.64] of word representations in Vector space
+[641.96] as mentioned earlier there is no
+[643.76] inherent notion of similarity between
+[645.56] words when they are represented by token
+[647.48] numbers similarly considering engrams
+[650.44] results in large Vector sizes especially
+[653.08] when training on data sets containing
+[654.96] billions of words making scaling for
+[657.16] large data sets inefficient to address
+[660.08] this we need a technique that provides
+[662.00] Vector representations where similar
+[663.88] words tend to be close to each other and
+[665.88] can capture multiple degrees of
+[667.64] similarity the word Toc paper
+[669.72] demonstrates this with the famous
+[671.20] example of king queen man and woman
+[673.80] illustrating how word relationships can
+[675.72] be preserved in Vector space according
+[678.56] to the word Tove paper two key
+[680.52] techniques are used to train word
+[682.40] embeddings continuous bag of words and
+[684.80] Skip gram model now let's understand the
+[687.92] continuous bag of words model for the
+[690.76] model we first need to prepare the
+[692.28] training data let's take a window size
+[694.48] of three which means a context size of
+[696.40] one where the center word is the target
+[698.44] word that the model has to predict and
+[700.44] the surrounding words serve as the
+[701.96] context Words which become the input to
+[704.08] the model we then slide this window
+[706.24] across the entire document to train the
+[708.28] model let's take a single training
+[710.64] example we can also use a context size
+[713.00] of two or more but for Simplicity let's
+[715.24] take a context size of one for example
+[718.20] if the input words are Fox and over the
+[720.60] target word would be jumps before
+[723.04] feeding data into the model we need to
+[725.24] represent each word using one hot
+[727.48] encoding this model is a simple neural
+[730.52] network input layer takes the one hot
+[733.20] encoded Vector of the context words as
+[735.44] input features the hidden layer contains
+[738.52] neurons equal to the embedding Dimension
+[740.76] we want to learn for example if we want
+[743.52] to represent each word as a
+[744.88] three-dimensional Vector we take three
+[746.84] neurons in the hidden layer in practice
+[749.60] the number of neurons can range in the
+[751.28] hundreds or thousands depending on how
+[753.32] the model is trained then the output
+[756.00] layer contains neurons equal to the size
+[758.20] of the
+[759.08] vocabulary using the two context words
+[761.64] as input features the target word acts
+[764.04] as the label we then calculate the error
+[766.48] between the predicted and actual Target
+[768.48] word back propagate the error to adjust
+[771.12] the model weights and then slide the
+[773.12] window to train with the next set of
+[774.76] context and Target words now after
+[777.64] training the embedding model which is is
+[779.28] a simple neural network we can use the
+[781.48] weight Matrix as the embedding Matrix
+[783.96] since we want a three-dimensional
+[785.56] representation for each word we have an
+[787.60] 8 cross3 embedding Matrix which becomes
+[790.20] a lookup table for each word this means
+[793.12] that after training we can use the
+[794.68] embedding Matrix to obtain a
+[796.20] three-dimensional Vector for each word
+[798.44] where each word has its own fixed
+[800.52] representation since we trained on only
+[802.60] eight words the embedding Matrix size is
+[804.88] 8 cross 3 for our first word weight
+[808.08] values corresponding to its neuron form
+[810.20] its feature Vector similarly for the
+[812.80] word quick its representation consists
+[815.08] of weight values B1 B2 and B3 like this
+[818.96] each word in the vocabulary has its own
+[821.40] respective Vector
+[823.08] representation now to get the embedding
+[825.24] value for each word we first convert the
+[827.48] word into its one hot encoded vector and
+[830.16] then take the dotproduct of the one hot
+[832.04] encoded Vector with the embedding Matrix
+[834.36] to obtain the word's embedding Vector
+[837.00] for the word Fox taking the DOT product
+[839.40] with the embedding Matrix gives us the
+[841.44] corresponding embedding Vector for that
+[843.52] word thus the embedding Matrix acts as a
+[846.28] lookup table for all words where each
+[848.56] word gets its unique embedding Vector
+[851.28] the number of rows in the embedding
+[852.72] Matrix is equal to the number of unique
+[854.76] words or vocabulary size and the number
+[857.32] of columns corresponds to the embedding
+[859.28] Dimension that we choose to represent
+[861.28] words in n-dimensional space now that we
+[864.52] understand the continuous bag of words
+[866.20] model understanding the skip gram model
+[868.44] is simple
+[869.84] in skip gram instead of predicting the
+[871.72] center word as the target we take the
+[873.96] center word as the context and predict
+[876.32] the surrounding Target words as you can
+[879.04] see skip gram is the just opposite of
+[881.16] continuous bag of words but both models
+[883.60] work well in training word
+[885.88] embeddings we can also train custom
+[888.20] embeddings depending on the specific use
+[890.40] case we need in the Transformer
+[892.88] architecture there is an embedding layer
+[895.08] designed for its specific function now
+[897.88] let's understand the embedding used in
+[899.64] our text generation model specifically
+[902.00] in the decoder part of the Transformer
+[904.48] architecture after converting text into
+[906.84] tokens we use an embedding layer to
+[909.16] generate embeddings for each token for
+[911.96] six tokens we get an embedding Matrix of
+[914.12] size six cross the embedding Dimension
+[917.04] unlike word Toc the decoder layer does
+[919.24] not use a word Toc type model instead we
+[922.28] use a simple shallow neural network for
+[924.56] embedding the input layer takes the one
+[927.16] hot encoded Vector of each word meaning
+[929.56] the number of neurons equals the
+[931.08] vocabulary size and the hidden layer has
+[933.64] neurons equal to the embedding Dimension
+[935.80] we want our model to learn the weights
+[938.40] in this embedding layer are trainable
+[940.36] parameters that learn to represent words
+[942.48] in an n-dimensional space just like in
+[945.20] word Toc the weights act as a lookup
+[947.16] table for tokens where each token gets a
+[949.56] trained weight value after converting
+[952.40] text into tokens the embedding layer
+[954.76] provides a vector representation for
+[956.68] each token when trained properly these
+[959.20] embeddings can capture the semantic
+[960.96] meaning of words unlike word Toc where
+[963.80] we only train embeddings separately in
+[965.76] the decoder layer the embedding layer is
+[968.20] trained along with the entire model
+[970.88] since we want our decoder to predict the
+[972.56] next token we use a custom embedding
+[974.64] layer that outputs the vector
+[976.08] representation of text this embedding is
+[978.60] then passed through the repetitive
+[979.88] decoder blocks and finally to the output
+[982.24] layer which predicts the next token the
+[984.80] model then computes the error and
+[986.40] performs back propagation through all
+[988.12] layers using the the training set the
+[990.64] output layer is another linear layer
+[992.84] similar to the embedding layer at the
+[994.56] beginning but instead of having an
+[996.36] output size equal to the embedding
+[998.24] Dimension it is the opposite it has
+[1000.56] neurons equal to the total vocabulary
+[1003.12] size this allows the model to assign
+[1005.80] probabilities to possible next tokens
+[1008.76] looking at this process we can see that
+[1010.92] the model first represents tokens in an
+[1013.04] n-dimensional embedding space and then
+[1015.28] uses that representation to predict the
+[1017.44] next token this differs from word Tove
+[1020.68] where the task was to predict the center
+[1022.56] word using context words in large
+[1025.48] language models however the goal is to
+[1027.80] predict the next word given all previous
+[1029.92] words with multiple decoder layers
+[1032.24] further processing the embeddings before
+[1034.20] generating the next token we have almost
+[1037.04] covered everything about embeddings but
+[1039.28] there is one small detail left to
+[1041.48] discuss unlike in RNN which process each
+[1044.60] token separately the Transformer
+[1046.40] architecture processes all words in
+[1048.36] parallel
+[1049.40] because of this we need to inform the
+[1051.16] model about the position of each token
+[1053.08] essentially which token comes first and
+[1055.24] which follows to achieve this after
+[1057.92] embedding we add a positional Vector to
+[1060.00] the embedding Vector encoding the
+[1062.00] position information of each token this
+[1064.60] positional information can either be
+[1066.36] another trainable layer or a static
+[1068.64] numerical representation unique to each
+[1071.08] token we simply add this positional
+[1073.56] Vector to the embedding Vector resulting
+[1075.72] in a new representation that contains
+[1077.68] both word meaning and position
+[1079.52] information importantly the shape of the
+[1081.96] embedding Matrix does not change only
+[1084.52] its values are slightly adjusted
+[1086.24] according to the position of each token
+[1089.04] now this Matrix is ready to be fed into
+[1091.12] the attention mechanism which is the
+[1093.20] first layer of the decoder block as
+[1096.00] mentioned earlier the embedding layer
+[1098.16] helps capture the semantic meaning of
+[1099.88] words but it does not provide a
+[1101.68] contextual understanding of the text
+[1104.08] this is where the attention mechanism
+[1105.76] plays a crucial role attention mechanism
+[1108.84] is the heart of large language models
+[1111.12] allowing them to capture relationships
+[1113.00] between words Beyond just their
+[1114.48] Standalone meanings after passing
+[1116.84] through the attention mechanism we
+[1118.68] obtain a contextual representation of
+[1120.76] each token which is different from its
+[1122.80] initial semantic
+[1124.40] representation up until now we have
+[1126.56] prepared the data and applied
+[1127.92] tokenization to obtain tokens in this
+[1130.84] video we explored the concept of
+[1132.84] embeddings and positional encoding
+[1135.24] understanding how they help represent
+[1136.60] words and their positions in the
+[1138.00] Transformer mind model now we are
+[1140.52] finally entering the decoder layer and
+[1142.56] the most important part of the decoder
+[1144.36] layer the attention mechanism this is a
+[1147.76] crucial component of large language
+[1149.64] models and we will cover it in detail in
+[1152.04] the next video if you are enjoying this
+[1154.56] series make sure to like and share it
+[1156.12] with your friends and if you haven't
+[1157.76] subscribed yet subscribe now to stay
+[1159.68] updated and in the next video we will
+[1161.76] break down the attention mechanism step
+[1163.60] by step stay tuned for the next video

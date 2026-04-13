@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+  <defs>
+    <style>
+      .bg { fill: #f7fafc; }
+      .title { font: 700 28px 'Segoe UI', Arial, sans-serif; fill: #10243e; }
+      .box { fill: #fffbe8; stroke: #2e5b88; stroke-width: 2.5; rx: 10; ry: 10; }
+      .service { fill: #edf4fb; stroke: #2e5b88; stroke-width: 2.5; rx: 10; ry: 10; }
+      .header { fill: #f7e08b; stroke: #2e5b88; stroke-width: 2.5; }
+      .service-header { fill: #cfe4fb; stroke: #2e5b88; stroke-width: 2.5; }
+      .name { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #10243e; }
+      .text { font: 15px 'Consolas', 'Courier New', monospace; fill: #10243e; }
+      .rel { stroke: #355c7d; stroke-width: 2.2; fill: none; }
+      .dep { stroke: #355c7d; stroke-width: 2.2; fill: none; stroke-dasharray: 9 7; }
+      .mult { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #10243e; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#355c7d"/>
+    </marker>
+    <marker id="openarrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0,0 L14,7 L0,14" fill="none" stroke="#355c7d" stroke-width="2"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1120"/>
+  <text class="title" x="800" y="42" text-anchor="middle">Diagramme de classes corrige de l'application intelligente d'assistance educative</text>
+
+  <!-- User -->
+  <rect class="box" x="70" y="100" width="300" height="200"/>
+  <rect class="header" x="70" y="100" width="300" height="46"/>
+  <line class="rel" x1="70" y1="146" x2="370" y2="146"/>
+  <text class="name" x="220" y="129" text-anchor="middle">User</text>
+  <text class="text" x="92" y="176">+ id : int</text>
+  <text class="text" x="92" y="201">+ full_name : string</text>
+  <text class="text" x="92" y="226">+ email : string</text>
+  <text class="text" x="92" y="251">+ password_hash : string</text>
+  <text class="text" x="92" y="276">+ preferred_language : string?</text>
+
+  <!-- UserSession -->
+  <rect class="box" x="70" y="420" width="300" height="180"/>
+  <rect class="header" x="70" y="420" width="300" height="46"/>
+  <line class="rel" x1="70" y1="466" x2="370" y2="466"/>
+  <text class="name" x="220" y="449" text-anchor="middle">UserSession</text>
+  <text class="text" x="92" y="496">+ id : int</text>
+  <text class="text" x="92" y="521">+ session_uuid : string</text>
+  <text class="text" x="92" y="546">+ is_active : bool</text>
+  <text class="text" x="92" y="571">+ created_at : datetime</text>
+
+  <!-- AudioFile -->
+  <rect class="box" x="460" y="100" width="350" height="230"/>
+  <rect class="header" x="460" y="100" width="350" height="46"/>
+  <line class="rel" x1="460" y1="146" x2="810" y2="146"/>
+  <text class="name" x="635" y="129" text-anchor="middle">AudioFile</text>
+  <text class="text" x="482" y="176">+ id : int</text>
+  <text class="text" x="482" y="201">+ user_id : int</text>
+  <text class="text" x="482" y="226">+ original_filename : string</text>
+  <text class="text" x="482" y="251">+ stored_filename : string</text>
+  <text class="text" x="482" y="276">+ file_path : string</text>
+  <text class="text" x="482" y="301">+ mime_type : string</text>
+
+  <!-- ProcessingSession -->
+  <rect class="box" x="470" y="430" width="340" height="205"/>
+  <rect class="header" x="470" y="430" width="340" height="46"/>
+  <line class="rel" x1="470" y1="476" x2="810" y2="476"/>
+  <text class="name" x="640" y="459" text-anchor="middle">ProcessingSession</text>
+  <text class="text" x="492" y="506">+ id : int</text>
+  <text class="text" x="492" y="531">+ user_id : int</text>
+  <text class="text" x="492" y="556">+ audio_file_id : int</text>
+  <text class="text" x="492" y="581">+ status : string</text>
+  <text class="text" x="492" y="606">+ error_message : text?</text>
+
+  <!-- ProcessingResult -->
+  <rect class="box" x="900" y="250" width="390" height="270"/>
+  <rect class="header" x="900" y="250" width="390" height="46"/>
+  <line class="rel" x1="900" y1="296" x2="1290" y2="296"/>
+  <text class="name" x="1095" y="279" text-anchor="middle">ProcessingResult</text>
+  <text class="text" x="922" y="326">+ id : int</text>
+  <text class="text" x="922" y="351">+ user_id : int</text>
+  <text class="text" x="922" y="376">+ audio_file_id : int</text>
+  <text class="text" x="922" y="401">+ processing_session_id : int</text>
+  <text class="text" x="922" y="426">+ target_language : string</text>
+  <text class="text" x="922" y="451">+ transcription_text : text?</text>
+  <text class="text" x="922" y="476">+ short_summary : text?</text>
+  <text class="text" x="922" y="501">+ detailed_summary : text?</text>
+
+  <!-- Services -->
+  <rect class="service" x="80" y="740" width="300" height="145"/>
+  <rect class="service-header" x="80" y="740" width="300" height="46"/>
+  <line class="rel" x1="80" y1="786" x2="380" y2="786"/>
+  <text class="name" x="230" y="769" text-anchor="middle">AuthService</text>
+  <text class="text" x="102" y="816">+ register(db, payload)</text>
+  <text class="text" x="102" y="841">+ login(db, payload)</text>
+
+  <rect class="service" x="450" y="740" width="300" height="145"/>
+  <rect class="service-header" x="450" y="740" width="300" height="46"/>
+  <line class="rel" x1="450" y1="786" x2="750" y2="786"/>
+  <text class="name" x="600" y="769" text-anchor="middle">AudioService</text>
+  <text class="text" x="472" y="816">+ upload_audio(db, user, file)</text>
+  <text class="text" x="472" y="841">- validate_extension()</text>
+
+  <rect class="service" x="820" y="700" width="350" height="205"/>
+  <rect class="service-header" x="820" y="700" width="350" height="46"/>
+  <line class="rel" x1="820" y1="746" x2="1170" y2="746"/>
+  <text class="name" x="995" y="729" text-anchor="middle">ProcessingService</text>
+  <text class="text" x="842" y="776">+ transcribe_audio(...)</text>
+  <text class="text" x="842" y="801">+ generate_summaries(...)</text>
+  <text class="text" x="842" y="826">+ translate_result(...)</text>
+  <text class="text" x="842" y="851">+ process_complete_workflow(...)</text>
+
+  <rect class="service" x="1220" y="700" width="310" height="205"/>
+  <rect class="service-header" x="1220" y="700" width="310" height="46"/>
+  <line class="rel" x1="1220" y1="746" x2="1530" y2="746"/>
+  <text class="name" x="1375" y="729" text-anchor="middle">SessionService</text>
+  <text class="text" x="1242" y="776">+ list_auth_sessions(...)</text>
+  <text class="text" x="1242" y="801">+ list_processing_sessions(...)</text>
+  <text class="text" x="1242" y="826">+ get_processing_session_details(...)</text>
+  <text class="text" x="1242" y="851">+ update_processing_session(...)</text>
+
+  <!-- Entity associations -->
+  <line class="rel" x1="220" y1="300" x2="220" y2="420" marker-end="url(#openarrow)"/>
+  <text class="mult" x="232" y="332">1</text>
+  <text class="mult" x="232" y="405">0..*</text>
+
+  <line class="rel" x1="370" y1="200" x2="460" y2="200" marker-end="url(#openarrow)"/>
+  <text class="mult" x="388" y="188">1</text>
+  <text class="mult" x="432" y="188">0..*</text>
+
+  <line class="rel" x1="370" y1="250" x2="470" y2="505" marker-end="url(#openarrow)"/>
+  <text class="mult" x="390" y="262">1</text>
+  <text class="mult" x="446" y="458">0..*</text>
+
+  <line class="rel" x1="370" y1="270" x2="900" y2="330" marker-end="url(#openarrow)"/>
+  <text class="mult" x="392" y="287">1</text>
+  <text class="mult" x="862" y="321">0..*</text>
+
+  <line class="rel" x1="635" y1="330" x2="635" y2="430" marker-end="url(#openarrow)"/>
+  <text class="mult" x="649" y="368">1</text>
+  <text class="mult" x="649" y="418">1</text>
+
+  <line class="rel" x1="810" y1="520" x2="900" y2="460" marker-end="url(#openarrow)"/>
+  <text class="mult" x="830" y="523">1</text>
+  <text class="mult" x="878" y="482">1</text>
+
+  <line class="rel" x1="810" y1="250" x2="900" y2="250" marker-end="url(#openarrow)"/>
+  <text class="mult" x="828" y="238">1</text>
+  <text class="mult" x="878" y="238">1</text>
+
+  <!-- Service dependencies -->
+  <line class="dep" x1="380" y1="800" x2="150" y2="600" marker-end="url(#arrow)"/>
+  <line class="dep" x1="380" y1="835" x2="220" y2="300" marker-end="url(#arrow)"/>
+
+  <line class="dep" x1="600" y1="740" x2="635" y2="330" marker-end="url(#arrow)"/>
+  <line class="dep" x1="640" y1="740" x2="640" y2="635" marker-end="url(#arrow)"/>
+
+  <line class="dep" x1="995" y1="700" x2="640" y2="635" marker-end="url(#arrow)"/>
+  <line class="dep" x1="1035" y1="700" x2="1095" y2="520" marker-end="url(#arrow)"/>
+  <line class="dep" x1="955" y1="700" x2="635" y2="330" marker-end="url(#arrow)"/>
+
+  <line class="dep" x1="1375" y1="700" x2="220" y2="600" marker-end="url(#arrow)"/>
+  <line class="dep" x1="1320" y1="700" x2="640" y2="635" marker-end="url(#arrow)"/>
+  <line class="dep" x1="1260" y1="700" x2="1095" y2="520" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <rect class="service" x="1170" y="70" width="310" height="120"/>
+  <rect class="service-header" x="1170" y="70" width="310" height="40"/>
+  <text class="name" x="1325" y="97" text-anchor="middle">Legende</text>
+  <text class="text" x="1192" y="128">Association pleine : relation entre classes</text>
+  <text class="text" x="1192" y="153">Pointille : dependance d'un service</text>
+  <text class="text" x="1192" y="178">0..* : zero a plusieurs, 1 : un seul</text>
+</svg>

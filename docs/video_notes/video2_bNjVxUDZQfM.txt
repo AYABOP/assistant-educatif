@@ -1,0 +1,257 @@
+[0.40] welcome back to another video on
+[2.60] understanding large language models in
+[5.40] the previous video we covered a brief
+[7.44] introduction to large language models
+[9.60] and how they work at an abstract level
+[12.08] if you haven't watched that video yet I
+[14.24] highly recommend checking it out before
+[16.12] continuing with this one now in this
+[18.84] video we'll dive into the first step of
+[20.76] llm training data set preparation and
+[24.44] tokenization as I mentioned in the last
+[26.64] video large language models are trained
+[28.84] on massive data sets
+[30.52] containing trillions of tokens these
+[33.08] data sets come from various sources and
+[35.32] need to be processed before they can be
+[37.04] fed into the model for training our goal
+[39.96] in this video is to understand what type
+[43.32] of data sets to use what PR processing
+[46.76] steps are required how to prepare a
+[49.60] training data set suitable for an
+[51.92] llm one of the most commonly used data
+[54.60] sets is the common crawl data set this
+[57.36] is essentially a huge scrape of the
+[59.12] internet containing around 250 billion
+[62.04] web pages and spanning terabytes in
+[64.72] size however internet data isn't clean
+[67.64] or directly usable for training a large
+[70.92] portion of web pages consists of
+[72.72] irrelevant HTML code with no useful
+[76.32] content we need to extract only the
+[78.80] meaningful Parts such as paragraphs
+[81.04] headings or text areas while ignoring
+[83.44] unnecessary tags the data set may
+[86.52] contain harmful content such as hate
+[88.88] speech or bias narratives there's also a
+[92.16] risk of misinformation which we don't
+[94.44] want in our training data many books
+[97.44] journals and articles are duplicated
+[99.56] across multiple websites we need to
+[102.44] filter out redundant content to ensure
+[104.96] better data
+[106.36] diversity some parts of the data set may
+[108.88] contain random meaningless text that
+[110.92] doesn't follow proper grammar and some
+[113.20] include slang filled social media
+[115.08] comments which are low quality and not
+[117.64] suitable to train large language model
+[120.68] it's important to include a diverse set
+[122.60] of data from different fields to ensure
+[124.96] the model learns a well-rounded language
+[127.64] representation so we need to include
+[130.00] data set from various domains that we
+[132.28] want our model to understand the data
+[135.24] set that we prepared to train the large
+[137.12] language model is called the Corpus of
+[139.80] data now let's take a simple example of
+[142.56] small text Data if we split it based on
+[145.12] Spaces we get individual words by a
+[147.28] process called tokenization now these
+[149.92] individual words are called tokens here
+[152.56] we are simply using space as a
+[154.12] tokenization method which gives us Word
+[156.32] level tokens so now we have individual
+[159.56] tokens out of which we take unique
+[161.64] tokens to form a vocabulary vocabulary
+[164.68] is a term used to define a set of unique
+[166.72] tokens where each token is mapped to
+[168.64] some integer when we take our Text
+[170.72] corpus the tokenizer assigns a unique
+[173.12] number to each unique token Now using
+[176.16] the same vocabulary from our text Data
+[178.28] if we try to encode the text the cat is
+[180.08] sleeping only the words the and Cat get
+[182.68] unique numbers while two tokens remain
+[184.76] empty these are called out of vocabulary
+[187.40] tokens because our vocabulary does not
+[189.52] contain the words is and sleeping and
+[191.80] this is a problem one method to address
+[194.76] this issue is by using a tokenization
+[197.00] approach that encodes text at the
+[198.56] Character level this means that instead
+[201.00] of assigning a single token to a whole
+[203.00] word each character gets a single token
+[206.00] solving the out of vocabulary problem
+[209.08] but character level tokenization has
+[211.04] some problems first let's understand why
+[214.84] for example take the text how are you if
+[217.60] we apply character level tokenization
+[219.84] each character is treated as a separate
+[221.72] token and then each character is
+[223.60] assigned an integer value since we are
+[225.96] using a single character as a token it
+[228.16] has no contextual meaning using
+[231.00] character level tokenization creates
+[232.88] longer sequences for instance if we use
+[235.56] Word level tokenization we could
+[237.24] represent this text with only three
+[238.88] tokens but with character level
+[240.80] tokenization it takes 11 tokens making
+[243.24] it computationally expensive for large
+[245.24] language models it also makes it harder
+[247.52] to learn grammar because as mentioned
+[249.80] earlier a single letter carries far less
+[252.04] meaning than a whole word so using Word
+[255.08] level tokenization in large language
+[257.04] models helps capture the meaning of
+[258.64] words and is suitable for language
+[260.92] modeling however it has problems like
+[263.48] out of vocabulary issues and large
+[265.68] vocabulary sizes since each word is
+[268.16] treated as a separate token
+[270.56] on the other hand character level
+[272.20] tokenization has the benefits of a small
+[274.56] vocabulary size and solving the out of
+[277.12] vocabulary problem however it has
+[279.88] drawbacks like longer sequence lengths
+[282.36] lack of contextual meaning and
+[284.00] unsuitability for language
+[285.88] modeling so considering both the
+[288.16] benefits and challenges of character
+[290.00] level and Word level encoding there are
+[292.16] many other methods that solve this
+[294.00] problem however the one used by GPT is
+[297.20] bite pair
+[298.32] encoding this algorithm was first
+[300.68] introduced in 1994 by Philip Gage it was
+[304.20] later modified slightly to work for deep
+[306.40] learning models as mentioned in a paper
+[308.84] that uses bite pair encoding as an
+[310.76] encoding technique for neural machine
+[313.56] translation this paper aims to solve the
+[315.96] out of vocabulary problem previously oov
+[319.20] words were handled differently but now
+[321.24] they are encoded as subword units
+[323.28] allowing rare and unknown words to be
+[325.24] represented more efficiently this
+[327.52] algorithm balances the trade-off between
+[329.40] Vo vocabulary size and text size by
+[331.80] using subwords instead of a single
+[333.52] character or an entire word as a token
+[336.76] from the same data compression algorithm
+[338.80] using bite pair encoding by Philip gagee
+[341.60] which merges frequent pairs of bytes
+[343.80] this method merges frequent characters
+[345.68] or character
+[346.96] sequences for example if we train a
+[349.16] tokenizer with the words low lowest
+[351.60] newer and wider and then try to encode
+[353.44] the word lower which is not in the
+[354.72] training data the tokenizer uses
+[356.40] subwords to encode it here we get two
+[358.80] separate tokens from a single word lower
+[361.36] we obtained two tokens because the
+[363.04] subwords low and e r were frequent in
+[365.56] the training data so bite pair encoding
+[368.56] simply encodes tokens into subunits
+[371.04] efficiently handling vocabulary size and
+[373.24] sequence length bpe is essentially a
+[375.84] tokenizer that is trained separately
+[377.80] before training an llm IT encodes text
+[380.72] into subwords with each subword having
+[382.84] its own unique integer representation as
+[385.08] a token now as I mentioned in the
+[387.88] previous video during fine-tuning we
+[390.08] prepare our data set in a format that
+[391.80] uses special tokens like system user and
+[394.84] assistant gp4 uses a prompt template
+[398.00] with these Special tokens to identify
+[400.12] the start separation and end of a token
+[403.52] these are special tokens because they
+[405.44] are reserved during fine-tuning and
+[407.32] tokenizer directly map the specified
+[409.68] tokens to their values this ensures that
+[412.44] bpe does not treat them as regular
+[414.56] tokens or attempt to split them thinking
+[417.20] they are rare llm use other special
+[420.44] tokens as needed in this case these
+[423.24] tokens are simply used to format the
+[425.08] text and structure it as a user
+[426.92] assistant
+[428.20] conversation now that we know about
+[430.48] tokenization let's understand how the
+[432.64] data set is prepared in a format
+[434.48] suitable for llm training consider we
+[437.84] have a text data set with a total of 60
+[439.96] tokens as an example for training we
+[442.32] want to train our model with a context
+[444.12] length of 10 tokens which means that for
+[446.40] a single training example our model
+[448.76] processes a text text containing 10
+[450.76] tokens here we are simply using Word
+[453.48] level tokenization as an example for a
+[456.56] context size of 10 tokens let's take a
+[458.72] batch size of two we prepare the
+[460.64] training data with batch size two
+[462.72] ensuring that the text length matches
+[464.32] the context size of 10 tokens after
+[466.40] applying simple word level tokenization
+[468.96] the training label is just the same as
+[470.60] the training text but shifted one token
+[472.68] to the right this way the model learns
+[475.12] to predict the next token given the
+[477.24] context to understand this let's look at
+[479.96] an example where the training label is
+[481.76] one token shifted to the right this
+[484.32] ensures that at each step the model
+[486.36] trains with a given context and its
+[488.32] corresponding Target with the maximum
+[490.64] context length being 10
+[492.52] tokens this training example might seem
+[494.96] confusing now because we have not yet
+[496.88] introduced how attention mechanism work
+[498.96] and how llms are trained however it will
+[502.12] become clearer once you understand the
+[503.84] attention mechanism and how loss is
+[506.08] computed in the next videos for now you
+[508.88] just need to understand that the
+[510.12] training data and training labels are
+[511.92] offset by one
+[515.28] token in this paper by openai it is
+[518.12] mentioned that gpt2 model was trained on
+[520.48] approximately 8 million web pages
+[522.84] equivalent to 80GB of data it used a
+[525.68] vocabulary size of
+[527.48] 50257 tokens utilizing bite pair
+[530.52] encoding and was trained with a context
+[532.52] size of 1,24 tokens and a batch size of
+[535.96] 512 was used the next gpt3 model which
+[540.08] is larger compared to gpt2 is an
+[542.52] autoaggressive language model with 175
+[545.12] billion parameters according to the
+[547.20] paper gpt3 was trained with a context
+[549.76] size of 2048 tokens the data source was
+[552.72] the common craw data set they performed
+[554.96] D duplication selected a high-quality
+[557.08] data set and applied some filtering to
+[559.16] obtain roughly 400 billion tokens using
+[561.72] bite pair encoded tokens here are the
+[564.80] details of the data set used to train
+[566.56] the gpt3 model you can also find the
+[569.36] training data sets used by other models
+[571.64] but here I will only mention gpt2 and
+[574.76] gpt3 you can easily find more
+[577.00] information on the internet now given a
+[579.92] text sequence we can tokenize the text
+[582.40] to obtain tokens which are then ready to
+[584.84] be used as input for the large language
+[587.40] model this completes step one of
+[589.48] training an llm data set preparation and
+[593.28] tokenization next comes word embeddings
+[595.92] which help the model understand token
+[597.76] meanings by representing each token in a
+[600.00] numerical space the next video will
+[602.44] cover embeddings so stay tuned if you
+[605.56] enjoyed this video like share and
+[607.36] subscribe

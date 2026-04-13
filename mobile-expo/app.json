@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Assistant Educatif",
+    "slug": "assistant-educatif-mobile",
+    "scheme": "assistanteducatif",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

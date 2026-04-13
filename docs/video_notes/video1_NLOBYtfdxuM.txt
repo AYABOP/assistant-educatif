@@ -1,0 +1,304 @@
+[0.12] hi everyone welcome to the first video
+[2.84] in our series on understanding large
+[4.84] language models or llm whether you're a
+[7.52] beginner or just curious about AI this
+[10.04] series will break down everything you
+[11.68] need to know about llms step by step
+[14.64] this is the first part of our series
+[16.64] introduction to large language models
+[19.08] you might know there are many well-known
+[20.68] llms such as open AI chat GPT Google
+[24.56] Gemini Claude deep seek Ai and many more
+[28.96] first let us understand the definition
+[30.68] of llm according to Wikipedia a large
+[33.88] language model llm is a type of machine
+[36.32] learning model designed for natural
+[37.96] language processing task such as
+[39.92] language generation at its core an llm
+[43.28] is a form of artificial intelligence
+[45.08] designed to understand and generate
+[46.64] human-like text think of it as a super
+[49.20] smart computer program that can read
+[51.76] write and even chat with you if you ask
+[54.28] some question it can answer it if you
+[56.52] even ask to write some code it can write
+[58.52] code too and it can do many more things
+[61.32] but remember AI is not just about llms
+[65.00] there are many other branches AI is a
+[67.76] broad umbrella term and an llm like GPT
+[71.32] lies at the very deep AI includes many
+[74.24] fields including machine learning
+[76.52] Robotics and automation expert systems
+[79.60] game playing agents and more we are
+[82.00] particularly interested in machine
+[83.48] learning in machine learning we have
+[85.56] three major categories supervised
+[87.92] learning unsupervised learning and re
+[89.92] reinforcement learning there are many
+[91.84] algorithms in these categories among
+[94.24] these neural networks are what power
+[96.08] large language models deep learning is a
+[98.84] specialized field in ml that uses deep
+[100.92] neural networks this includes artificial
+[103.48] neural networks convolutional neural
+[105.68] networks recurrent neural networks
+[108.20] Transformer architecture generative
+[110.56] adversarial Network for llms the
+[113.32] Transformer architecture is the key
+[115.20] component the Transformer architecture
+[117.68] has been used in various forms Vision
+[120.20] transformer for image-based task T5 for
+[123.40] sequence to sequence task BT for NLP
+[127.36] task and pter GPT like architecture for
+[131.16] text generation task the Transformer
+[133.80] architecture was first introduced in the
+[135.56] groundbreaking research paper attention
+[138.00] is all you need it consists of two main
+[140.56] components the encoder as highlighted
+[143.52] and the decoder which together form the
+[146.00] Transformer architecture initially the
+[148.44] encoder and decoder of trans
+[149.92] Transformers were designed for neural
+[151.48] machine translation task like
+[153.44] translating from English to French
+[155.00] language the encoder takes input text in
+[157.88] English processes them and generates the
+[160.72] context Vector then the decoder takes
+[163.40] the context vector and generates the
+[165.44] translated text in French however in
+[168.24] modern large language models like GPT as
+[171.32] introduced in this paper by open AI on
+[174.00] generative pre-training the language
+[175.44] model the encoder part is omitted and
+[177.96] only the decoder part is used in the
+[179.56] arch architecture this decoder only
+[181.96] model takes input text and predicts the
+[184.04] next word allowing it to generate
+[186.24] coherent and contextually relevant text
+[188.88] but have you ever wondered how llms can
+[191.28] write code generate poems tell jokes
+[194.52] summarize text and perform so many
+[196.84] language-based tasks it all comes down
+[199.36] to one simple yet powerful idea the
+[202.24] power of next word prediction at its
+[204.72] core an llm is designed to do one thing
+[208.12] predict the next word in a sequence
+[210.28] for example if you start with word the
+[212.88] let's say the model predicts cat and we
+[215.28] append it to the context then with the
+[217.36] cat the model predicts sat the cat sat
+[220.76] the model predicts on by repeating this
+[223.92] process the model generates entire
+[225.80] sentences paragraphs or even documents
+[229.16] this ability to understand context makes
+[231.40] next word prediction so powerful it's
+[234.40] not just randomly guessing words it's
+[236.76] about predicting the most likely word
+[238.80] based on the context of the sentence
+[241.28] this predictive nature of llms is called
+[243.68] an auto regressive model mathematically
+[246.32] as show in the screen the next word is
+[248.40] predicted based on all previous words
+[250.36] using conditional probability where WT
+[253.16] is the next word to be predicted WW1 W2
+[257.64] WT minus1 are the previous words in the
+[260.92] sequence and the equation represents the
+[263.76] conditional probability of the next word
+[265.44] occurring given the prior context as in
+[268.44] this example the text The Cat Sat on a
+[272.00] is a context word and then the model
+[274.60] generates the probability for the next
+[276.56] word which then the token is sampled
+[278.80] using the probability but how does the
+[281.00] model calculate this probability to
+[283.72] understand that we need to explore the
+[285.40] decoder architecture the decoder is the
+[287.84] engine behind text generation in large
+[289.92] language models llms before an llm can
+[293.44] generate text it must be trained on a
+[295.80] massive data set after the model is
+[298.12] trained we can use it to generate text
+[300.60] by providing some context words for
+[303.12] example when we give the text the
+[305.24] capital of France is to the model it is
+[308.00] first tokenized into individual tokens
+[310.72] which are then sent to the decoder block
+[312.64] of the llm the model then outputs a
+[315.44] probability distribution of the most
+[317.56] likely next words next we sample from
+[320.40] that distribution and obtain the next
+[322.48] word in our case the model generates
+[325.36] Paris so in order for the model to
+[328.64] correctly predict the most likely next
+[330.68] word it must be trained on a massive
+[333.24] amount of data this includes all kinds
+[336.04] of books documents articles newspapers
+[339.08] journals the entire internet all coding
+[342.24] text and much more this data set is
+[345.12] terabytes in size and contains trillions
+[347.40] of words now let's test our trained llm
+[350.88] if we ask the question what is the
+[352.84] capital of France swing what do you
+[355.76] think it predicts a question mark yes a
+[359.12] question mark is the most likely next
+[360.84] token because after asking a question we
+[363.84] usually write a question mark let's
+[365.92] continue and see what the model
+[367.24] generates next as we discussed earlier a
+[370.48] large language model only predicts the
+[372.36] next most likely word based on the given
+[374.60] context so this response is actually
+[376.80] correct now let's try another prompt the
+[379.80] capital of France is what might be the
+[382.68] next word most likely Paris but wait
+[386.76] after training on terabytes of data is
+[389.20] this just a simple
+[391.20] autocompletion yes because the model you
+[393.36] use in apps like chat GPT has undergone
+[396.32] further training the first stage of
+[398.32] training is called the pre-training
+[399.96] phase the model trained on Raw data sets
+[402.80] containing trillions of words is called
+[404.68] the foundational model or base model
+[407.20] this model is excellent at understanding
+[409.28] language and generating coherent text
+[411.56] but is not yet ready to function as a
+[413.36] chatbot so the next stage after
+[415.56] pre-training is supervised fine-tuning
+[418.08] which helps the model follow in
+[419.56] instructions and behave like a chatbot
+[422.16] during supervised fine-tuning the model
+[424.44] is trained with carefully prepared data
+[426.44] sets labeled by human annotators on the
+[428.92] screen you can see an example of a data
+[430.72] set used to fine-tune the base model
+[433.12] take a look at these special tokens
+[435.28] system user assistant and EOS or end of
+[439.16] sentence token these data sets are
+[441.68] formatted using a prompt template which
+[444.08] varies depending on the llm provider for
+[446.72] example open AI metal llama and other
+[449.16] providers ERS might use different prompt
+[451.00] formats but the idea Remains the Same
+[453.96] creating data sets that mimic real human
+[456.32] assistant conversations the training
+[458.64] process remains similar but the data set
+[461.12] quality is significantly improved with
+[463.16] well structured human-like conversations
+[466.00] now after fine-tuning on such data sets
+[468.12] Let's test our fine-tuned llm on the
+[470.52] user interface a person types a message
+[472.56] to the llm for example suppose the user
+[475.28] asks write a Python program to add two
+[477.68] numbers before reaching the llm the
+[480.64] question goes through several processing
+[482.48] steps depending on the llm provider
+[485.56] these steps may include correcting
+[487.28] spelling errors identifying the language
+[490.16] checking whether the question is
+[491.48] appropriate or not however in our case
+[493.96] we use a simple prompt template that we
+[496.44] Define during the fine-tuning phase now
+[499.04] our question is wrapped in a prompt
+[500.60] template with some system instructions
+[503.08] and an empty field for the assistant's
+[505.04] response since the model predicts the
+[507.52] next most likely word what do you think
+[510.04] the first generated token might be let's
+[512.84] see the model generates sure is the
+[515.64] first token once generated it is sent to
+[518.28] the user because llms work in an autor
+[521.52] regressive manner they generate only one
+[523.72] token at a time so this streaming
+[526.08] response isn't just a fancy animation it
+[528.96] reflects how the model truly functions
+[531.28] generating one token at a time each
+[534.04] newly generated token is appended to the
+[536.28] context helping the model generate the
+[538.52] next token this process continues to
+[540.92] generate the next token and stream the
+[543.12] response until the model produces a
+[545.16] complete answer or encounters the EOS
+[547.72] token by default an llm doesn't know
+[550.36] when to stop it continues to generate
+[552.60] new tokens given the prior context so we
+[555.16] add a special end of sentence token
+[557.36] after each example in the training data
+[559.24] set thus when using an llm by giving the
+[562.04] prior tokens or context to generate new
+[564.52] tokens in a loop the model stops either
+[567.32] when it encounters the end of sentence
+[568.88] token or when a predefined maximum token
+[571.48] limit is reached finally responses like
+[574.20] code Snippets are parsed and formatted
+[576.32] for better readability fine-tuning can
+[578.64] be tailored to specific purposes
+[581.04] depending on the desired application of
+[582.80] the llm so we can prepare the data set
+[585.40] accordingly for example if we want our
+[588.24] llm to have capability to respond in
+[590.40] Jack Sparrow style when the user wants
+[593.08] then we can prepare such type of
+[594.56] fine-tuning examples or if we want our
+[597.64] llm to have reasoning ability before
+[600.12] answering like for solving some math
+[602.24] problems then we and prepare such type
+[604.60] of fine-tuning data set these
+[607.12] specialized data sets are prepared by
+[609.04] human annotators and often contain
+[611.16] millions of examples helping the model
+[613.36] learn various instruction following
+[615.48] techniques this concludes the second
+[617.72] phase of training in llm known as
+[620.08] fine-tuning which can be done multiple
+[622.36] times depending on the use case some
+[624.56] models undergo an additional step of
+[626.32] training called preference alignment
+[628.80] this is an Advanced topic that we'll
+[630.48] cover in upcoming videos but the key
+[633.00] idea is aligning the model's responses
+[636.52] with human
+[637.60] preferences in this phase a reward model
+[640.60] is introduced the llm receives a higher
+[643.76] reward for generating useful aign
+[646.96] responses and a lower reward for poor
+[650.32] responses over time the model learns
+[653.28] what kind of responses humans prefer and
+[655.84] adjusts accordingly this completes the
+[658.28] common training phases of an llm before
+[661.28] it is deployed for production now you
+[663.84] understand why the decoder in a
+[665.00] Transformer architecture is so powerful
+[667.12] for next word prediction and how it
+[669.16] enables us to generate stories poems
+[672.00] code and more but if you're curious how
+[674.96] the model gets so good at predicting the
+[677.16] probability of the next words we need to
+[679.72] explore the decoder architecture before
+[682.20] diving into llm architectures like GPT
+[685.40] mrr or Gemini we need to understand how
+[689.08] a data set preparation and proper
+[691.64] tokenization is done as the first step
+[694.52] and then word embeddings which involve
+[696.48] converting tokens into numerical
+[698.92] representations that capture meaning and
+[701.08] context then comes the most important
+[703.32] part of llm attention mechanism which
+[705.88] help the model focus on relevant words
+[708.20] and helps to understand the context then
+[710.52] we have other components like feed
+[712.00] forward neural network and residual
+[713.92] connections then finally the output
+[716.04] layer where we get the prediction
+[717.52] probabilities for the next token
+[720.08] understanding these components is
+[721.32] crucial before diving into full llm
+[723.60] architectures like
+[725.40] GPT this video was just a basic
+[728.12] introduction the next video will cover
+[730.80] data set preparation and tokenization so
+[734.04] stay tuned for more exciting insights
+[736.20] into large language models don't forget
+[738.56] to like share and subscribe if you found
+[741.28] this video helpful see you in the next
+[742.84] one
